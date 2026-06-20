@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=MySQL
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  flyway:
+    enabled: false
+
+logging:
+  level:
+    root: WARN
+    com.analytics.app: DEBUG
+
+app:
+  jwt:
+    secret: dGhpcy1pcy1hLXNlY3JldC1rZXktd2l0aC1hdC1sZWFzdC0yNTYtYml0cy1mb3ItamRjLXNlY3VyaXR5LWF1dGhlbnRpY2F0aW9u
+    expiration-ms: 3600000

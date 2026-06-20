@@ -1,0 +1,44 @@
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.0)
+
+2026-06-19 23:29:58.264 [main] INFO  com.analytics.app.AppApplication - Starting AppApplication using Java 25.0.2 with PID 65860 (/Users/shikharpratapsingh/dev/analytics-app/backend/target/classes started by shikharpratapsingh in /Users/shikharpratapsingh/dev/analytics-app/backend)
+2026-06-19 23:29:58.265 [main] INFO  com.analytics.app.AppApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-19 23:29:58.483 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-19 23:29:58.502 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 17 ms. Found 2 JPA repository interfaces.
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.apache.tomcat.jni.Library in an unnamed module (file:/Users/shikharpratapsingh/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.24/tomcat-embed-core-10.1.24.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-06-19 23:29:58.648 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-19 23:29:58.656 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-19 23:29:58.656 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.24]
+2026-06-19 23:29:58.673 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-19 23:29:58.673 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 396 ms
+2026-06-19 23:29:58.713 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-06-19 23:29:58.725 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.5.2.Final
+2026-06-19 23:29:58.733 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-06-19 23:29:58.816 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-19 23:29:58.822 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-19 23:29:58.878 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@69e2fe3b
+2026-06-19 23:29:58.879 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-19 23:29:58.896 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-19 23:29:59.135 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-19 23:29:59.164 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-19 23:29:59.261 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-06-19 23:29:59.411 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-19 23:29:59.417 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-06-19 23:29:59.487 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@502a9b30, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@422ab2ff, org.springframework.security.web.context.SecurityContextHolderFilter@3d2be0df, org.springframework.security.web.header.HeaderWriterFilter@3dd2a70d, org.springframework.web.filter.CorsFilter@4494ed08, org.springframework.security.web.authentication.logout.LogoutFilter@5304cee, com.analytics.app.config.JwtAuthenticationFilter@32e9c3af, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@2cf93603, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@6285027a, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@7a2d676e, org.springframework.security.web.session.SessionManagementFilter@55105271, org.springframework.security.web.access.ExceptionTranslationFilter@2abe5132, org.springframework.security.web.access.intercept.AuthorizationFilter@79dd79eb]
+2026-06-19 23:29:59.554 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-06-19 23:29:59.557 [main] INFO  com.analytics.app.AppApplication - Started AppApplication in 1.41 seconds (process running for 1.509)
+2026-06-19 23:30:00.945 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-19 23:30:00.945 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-19 23:30:00.945 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2026-06-19 23:30:00.993 [http-nio-8080-exec-1] INFO  c.analytics.app.service.AuthService - Attempting login for email: alice@demo.com
+2026-06-19 23:30:01.084 [http-nio-8080-exec-1] INFO  c.analytics.app.service.AuthService - User logged in successfully: alice@demo.com

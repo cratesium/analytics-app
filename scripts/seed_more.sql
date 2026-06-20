@@ -1,0 +1,138 @@
+-- Extra seed data for demo users (merchant_db)
+-- Run: mysql -u merchant -p merchant_db < scripts/seed_more.sql
+
+SET @alice = (SELECT id FROM users WHERE email = 'alice@demo.com');
+SET @bob   = (SELECT id FROM users WHERE email = 'bob@demo.com');
+SET @carol = (SELECT id FROM users WHERE email = 'carol@demo.com');
+
+-- Alice: ~60 extra events over last 30 days (incl. today & this week)
+INSERT INTO events (user_id, event_type, page, metadata, timestamp) VALUES
+(@alice, 'page_view', '/dashboard',    '{"referrer":"google.com","browser":"Chrome"}',           DATE_SUB(NOW(), INTERVAL 0 HOUR)),
+(@alice, 'click',     '/dashboard',    '{"element":"export-csv","browser":"Chrome"}',            DATE_SUB(NOW(), INTERVAL 1 HOUR)),
+(@alice, 'page_view', '/analytics',    '{"referrer":"/dashboard","browser":"Chrome"}',           DATE_SUB(NOW(), INTERVAL 2 HOUR)),
+(@alice, 'click',     '/analytics',    '{"element":"date-range","range":"7d"}',                  DATE_SUB(NOW(), INTERVAL 3 HOUR)),
+(@alice, 'page_view', '/products',     '{"referrer":"direct","browser":"Safari"}',               DATE_SUB(NOW(), INTERVAL 5 HOUR)),
+(@alice, 'click',     '/products',     '{"element":"add-to-cart","product_id":"101"}',           DATE_SUB(NOW(), INTERVAL 6 HOUR)),
+(@alice, 'page_view', '/checkout',     '{"referrer":"/products","browser":"Safari"}',            DATE_SUB(NOW(), INTERVAL 7 HOUR)),
+(@alice, 'custom',    '/checkout',     '{"name":"purchase_complete","amount":59.99}',            DATE_SUB(NOW(), INTERVAL 8 HOUR)),
+(@alice, 'page_view', '/reports',      '{"referrer":"/dashboard","browser":"Chrome"}',           DATE_SUB(NOW(), INTERVAL 10 HOUR)),
+(@alice, 'click',     '/reports',      '{"element":"download-pdf"}',                             DATE_SUB(NOW(), INTERVAL 11 HOUR)),
+(@alice, 'page_view', '/billing',      '{"referrer":"/settings","browser":"Firefox"}',           DATE_SUB(NOW(), INTERVAL 1 DAY)),
+(@alice, 'click',     '/billing',      '{"element":"upgrade-plan","plan":"pro"}',                DATE_SUB(NOW(), INTERVAL 1 DAY) + INTERVAL 2 HOUR),
+(@alice, 'page_view', '/team',         '{"referrer":"/dashboard","browser":"Chrome"}',           DATE_SUB(NOW(), INTERVAL 1 DAY) + INTERVAL 4 HOUR),
+(@alice, 'click',     '/team',         '{"element":"invite-member","email":"dev@acme.com"}',     DATE_SUB(NOW(), INTERVAL 1 DAY) + INTERVAL 5 HOUR),
+(@alice, 'page_view', '/integrations', '{"referrer":"google.com","browser":"Edge"}',             DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(@alice, 'click',     '/integrations', '{"element":"connect-slack"}',                            DATE_SUB(NOW(), INTERVAL 2 DAY) + INTERVAL 3 HOUR),
+(@alice, 'page_view', '/dashboard',    '{"referrer":"email","browser":"Chrome"}',                DATE_SUB(NOW(), INTERVAL 2 DAY) + INTERVAL 6 HOUR),
+(@alice, 'page_view', '/products',     '{"referrer":"instagram.com","browser":"Safari"}',        DATE_SUB(NOW(), INTERVAL 3 DAY)),
+(@alice, 'click',     '/products',     '{"element":"view-details","product_id":"55"}',           DATE_SUB(NOW(), INTERVAL 3 DAY) + INTERVAL 1 HOUR),
+(@alice, 'page_view', '/analytics',    '{"referrer":"/products","browser":"Chrome"}',            DATE_SUB(NOW(), INTERVAL 3 DAY) + INTERVAL 4 HOUR),
+(@alice, 'click',     '/analytics',    '{"element":"filter-type","type":"click"}',               DATE_SUB(NOW(), INTERVAL 4 DAY)),
+(@alice, 'page_view', '/profile',      '{"referrer":"/dashboard","browser":"Chrome"}',           DATE_SUB(NOW(), INTERVAL 4 DAY) + INTERVAL 2 HOUR),
+(@alice, 'click',     '/profile',      '{"element":"save-profile"}',                             DATE_SUB(NOW(), INTERVAL 4 DAY) + INTERVAL 3 HOUR),
+(@alice, 'page_view', '/settings',     '{"referrer":"/profile","browser":"Firefox"}',            DATE_SUB(NOW(), INTERVAL 5 DAY)),
+(@alice, 'click',     '/settings',     '{"element":"toggle-notifications","enabled":true}',      DATE_SUB(NOW(), INTERVAL 5 DAY) + INTERVAL 1 HOUR),
+(@alice, 'page_view', '/dashboard',    '{"referrer":"direct","browser":"Chrome"}',               DATE_SUB(NOW(), INTERVAL 5 DAY) + INTERVAL 5 HOUR),
+(@alice, 'page_view', '/checkout',     '{"referrer":"/products","browser":"Safari"}',            DATE_SUB(NOW(), INTERVAL 6 DAY)),
+(@alice, 'custom',    '/checkout',     '{"name":"purchase_complete","amount":199.00}',           DATE_SUB(NOW(), INTERVAL 6 DAY) + INTERVAL 2 HOUR),
+(@alice, 'page_view', '/reports',      '{"referrer":"google.com","browser":"Chrome"}',           DATE_SUB(NOW(), INTERVAL 7 DAY)),
+(@alice, 'page_view', '/dashboard',    '{"referrer":"twitter.com","browser":"Chrome"}',          DATE_SUB(NOW(), INTERVAL 7 DAY) + INTERVAL 3 HOUR),
+(@alice, 'click',     '/dashboard',    '{"element":"refresh-data"}',                             DATE_SUB(NOW(), INTERVAL 8 DAY)),
+(@alice, 'page_view', '/products',     '{"referrer":"/dashboard","browser":"Edge"}',             DATE_SUB(NOW(), INTERVAL 8 DAY) + INTERVAL 4 HOUR),
+(@alice, 'page_view', '/analytics',    '{"referrer":"direct","browser":"Chrome"}',               DATE_SUB(NOW(), INTERVAL 9 DAY)),
+(@alice, 'click',     '/analytics',    '{"element":"chart-zoom","zoom":"month"}',                DATE_SUB(NOW(), INTERVAL 9 DAY) + INTERVAL 2 HOUR),
+(@alice, 'page_view', '/billing',      '{"referrer":"/settings","browser":"Safari"}',            DATE_SUB(NOW(), INTERVAL 10 DAY)),
+(@alice, 'page_view', '/team',         '{"referrer":"/dashboard","browser":"Chrome"}',           DATE_SUB(NOW(), INTERVAL 11 DAY)),
+(@alice, 'page_view', '/integrations', '{"referrer":"linkedin.com","browser":"Chrome"}',         DATE_SUB(NOW(), INTERVAL 12 DAY)),
+(@alice, 'click',     '/integrations', '{"element":"connect-stripe"}',                           DATE_SUB(NOW(), INTERVAL 12 DAY) + INTERVAL 1 HOUR),
+(@alice, 'page_view', '/dashboard',    '{"referrer":"google.com","browser":"Chrome"}',           DATE_SUB(NOW(), INTERVAL 13 DAY)),
+(@alice, 'page_view', '/products',     '{"referrer":"direct","browser":"Firefox"}',              DATE_SUB(NOW(), INTERVAL 14 DAY)),
+(@alice, 'click',     '/products',     '{"element":"add-to-cart","product_id":"88"}',            DATE_SUB(NOW(), INTERVAL 14 DAY) + INTERVAL 3 HOUR),
+(@alice, 'page_view', '/checkout',     '{"referrer":"/products","browser":"Chrome"}',            DATE_SUB(NOW(), INTERVAL 15 DAY)),
+(@alice, 'custom',    '/checkout',     '{"name":"purchase_complete","amount":349.50}',           DATE_SUB(NOW(), INTERVAL 15 DAY) + INTERVAL 1 HOUR),
+(@alice, 'page_view', '/reports',      '{"referrer":"/analytics","browser":"Chrome"}',           DATE_SUB(NOW(), INTERVAL 16 DAY)),
+(@alice, 'page_view', '/profile',      '{"referrer":"/dashboard","browser":"Safari"}',           DATE_SUB(NOW(), INTERVAL 17 DAY)),
+(@alice, 'page_view', '/settings',     '{"referrer":"/profile","browser":"Chrome"}',             DATE_SUB(NOW(), INTERVAL 18 DAY)),
+(@alice, 'page_view', '/dashboard',    '{"referrer":"email","browser":"Chrome"}',                DATE_SUB(NOW(), INTERVAL 19 DAY)),
+(@alice, 'click',     '/dashboard',    '{"element":"share-report"}',                             DATE_SUB(NOW(), INTERVAL 19 DAY) + INTERVAL 2 HOUR),
+(@alice, 'page_view', '/analytics',    '{"referrer":"/dashboard","browser":"Edge"}',             DATE_SUB(NOW(), INTERVAL 20 DAY)),
+(@alice, 'page_view', '/products',     '{"referrer":"google.com","browser":"Chrome"}',           DATE_SUB(NOW(), INTERVAL 21 DAY)),
+(@alice, 'page_view', '/billing',      '{"referrer":"/settings","browser":"Firefox"}',           DATE_SUB(NOW(), INTERVAL 22 DAY)),
+(@alice, 'page_view', '/team',         '{"referrer":"/dashboard","browser":"Chrome"}',           DATE_SUB(NOW(), INTERVAL 23 DAY)),
+(@alice, 'click',     '/team',         '{"element":"remove-member","member_id":"12"}',           DATE_SUB(NOW(), INTERVAL 23 DAY) + INTERVAL 1 HOUR),
+(@alice, 'page_view', '/integrations', '{"referrer":"direct","browser":"Chrome"}',               DATE_SUB(NOW(), INTERVAL 24 DAY)),
+(@alice, 'page_view', '/dashboard',    '{"referrer":"direct","browser":"Safari"}',               DATE_SUB(NOW(), INTERVAL 25 DAY)),
+(@alice, 'page_view', '/checkout',     '{"referrer":"/products","browser":"Chrome"}',            DATE_SUB(NOW(), INTERVAL 26 DAY)),
+(@alice, 'custom',    '/checkout',     '{"name":"purchase_complete","amount":89.00}',            DATE_SUB(NOW(), INTERVAL 26 DAY) + INTERVAL 2 HOUR),
+(@alice, 'page_view', '/reports',      '{"referrer":"google.com","browser":"Chrome"}',           DATE_SUB(NOW(), INTERVAL 27 DAY)),
+(@alice, 'page_view', '/analytics',    '{"referrer":"/reports","browser":"Chrome"}',             DATE_SUB(NOW(), INTERVAL 28 DAY)),
+(@alice, 'click',     '/analytics',    '{"element":"export-chart","format":"png"}',              DATE_SUB(NOW(), INTERVAL 28 DAY) + INTERVAL 3 HOUR),
+(@alice, 'page_view', '/products',     '{"referrer":"twitter.com","browser":"Chrome"}',          DATE_SUB(NOW(), INTERVAL 29 DAY)),
+(@alice, 'page_view', '/dashboard',    '{"referrer":"google.com","browser":"Chrome"}',           DATE_SUB(NOW(), INTERVAL 30 DAY));
+
+-- Bob: ~25 extra events
+INSERT INTO events (user_id, event_type, page, metadata, timestamp) VALUES
+(@bob, 'page_view', '/dashboard',    '{"referrer":"direct","browser":"Chrome"}',               DATE_SUB(NOW(), INTERVAL 3 HOUR)),
+(@bob, 'click',     '/dashboard',    '{"element":"view-alerts"}',                              DATE_SUB(NOW(), INTERVAL 4 HOUR)),
+(@bob, 'page_view', '/products',     '{"referrer":"/dashboard","browser":"Chrome"}',           DATE_SUB(NOW(), INTERVAL 1 DAY)),
+(@bob, 'click',     '/products',     '{"element":"add-to-cart","product_id":"22"}',            DATE_SUB(NOW(), INTERVAL 1 DAY) + INTERVAL 2 HOUR),
+(@bob, 'page_view', '/checkout',     '{"referrer":"/products","browser":"Firefox"}',           DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(@bob, 'custom',    '/checkout',     '{"name":"purchase_complete","amount":45.00}',            DATE_SUB(NOW(), INTERVAL 2 DAY) + INTERVAL 1 HOUR),
+(@bob, 'page_view', '/analytics',    '{"referrer":"google.com","browser":"Chrome"}',           DATE_SUB(NOW(), INTERVAL 3 DAY)),
+(@bob, 'page_view', '/reports',      '{"referrer":"/analytics","browser":"Safari"}',           DATE_SUB(NOW(), INTERVAL 4 DAY)),
+(@bob, 'page_view', '/billing',      '{"referrer":"/settings","browser":"Edge"}',              DATE_SUB(NOW(), INTERVAL 5 DAY)),
+(@bob, 'page_view', '/team',         '{"referrer":"/dashboard","browser":"Chrome"}',           DATE_SUB(NOW(), INTERVAL 6 DAY)),
+(@bob, 'click',     '/team',         '{"element":"invite-member"}',                            DATE_SUB(NOW(), INTERVAL 6 DAY) + INTERVAL 1 HOUR),
+(@bob, 'page_view', '/integrations', '{"referrer":"direct","browser":"Chrome"}',               DATE_SUB(NOW(), INTERVAL 8 DAY)),
+(@bob, 'page_view', '/profile',      '{"referrer":"/dashboard","browser":"Chrome"}',           DATE_SUB(NOW(), INTERVAL 10 DAY)),
+(@bob, 'page_view', '/settings',     '{"referrer":"/profile","browser":"Firefox"}',            DATE_SUB(NOW(), INTERVAL 12 DAY)),
+(@bob, 'page_view', '/dashboard',    '{"referrer":"email","browser":"Chrome"}',                DATE_SUB(NOW(), INTERVAL 14 DAY)),
+(@bob, 'click',     '/products',     '{"element":"view-details","product_id":"33"}',           DATE_SUB(NOW(), INTERVAL 15 DAY)),
+(@bob, 'page_view', '/products',     '{"referrer":"instagram.com","browser":"Safari"}',        DATE_SUB(NOW(), INTERVAL 16 DAY)),
+(@bob, 'page_view', '/checkout',     '{"referrer":"/products","browser":"Chrome"}',            DATE_SUB(NOW(), INTERVAL 18 DAY)),
+(@bob, 'custom',    '/checkout',     '{"name":"purchase_complete","amount":120.00}',           DATE_SUB(NOW(), INTERVAL 18 DAY) + INTERVAL 2 HOUR),
+(@bob, 'page_view', '/analytics',    '{"referrer":"/dashboard","browser":"Chrome"}',           DATE_SUB(NOW(), INTERVAL 20 DAY)),
+(@bob, 'click',     '/analytics',    '{"element":"filter-date","range":"30d"}',                DATE_SUB(NOW(), INTERVAL 20 DAY) + INTERVAL 1 HOUR),
+(@bob, 'page_view', '/reports',      '{"referrer":"google.com","browser":"Chrome"}',           DATE_SUB(NOW(), INTERVAL 22 DAY)),
+(@bob, 'page_view', '/dashboard',    '{"referrer":"direct","browser":"Edge"}',                 DATE_SUB(NOW(), INTERVAL 25 DAY)),
+(@bob, 'page_view', '/billing',      '{"referrer":"/settings","browser":"Chrome"}',            DATE_SUB(NOW(), INTERVAL 27 DAY)),
+(@bob, 'page_view', '/products',     '{"referrer":"twitter.com","browser":"Chrome"}',          DATE_SUB(NOW(), INTERVAL 29 DAY));
+
+-- Carol: ~25 extra events
+INSERT INTO events (user_id, event_type, page, metadata, timestamp) VALUES
+(@carol, 'page_view', '/dashboard',    '{"referrer":"google.com","browser":"Safari"}',           DATE_SUB(NOW(), INTERVAL 2 HOUR)),
+(@carol, 'click',     '/dashboard',    '{"element":"create-report"}',                            DATE_SUB(NOW(), INTERVAL 3 HOUR)),
+(@carol, 'page_view', '/analytics',    '{"referrer":"/dashboard","browser":"Safari"}',           DATE_SUB(NOW(), INTERVAL 5 HOUR)),
+(@carol, 'page_view', '/products',     '{"referrer":"direct","browser":"Chrome"}',               DATE_SUB(NOW(), INTERVAL 1 DAY)),
+(@carol, 'click',     '/products',     '{"element":"add-to-cart","product_id":"77"}',            DATE_SUB(NOW(), INTERVAL 1 DAY) + INTERVAL 3 HOUR),
+(@carol, 'page_view', '/checkout',     '{"referrer":"/products","browser":"Safari"}',            DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(@carol, 'custom',    '/checkout',     '{"name":"purchase_complete","amount":210.00}',           DATE_SUB(NOW(), INTERVAL 2 DAY) + INTERVAL 1 HOUR),
+(@carol, 'page_view', '/reports',      '{"referrer":"/analytics","browser":"Chrome"}',           DATE_SUB(NOW(), INTERVAL 4 DAY)),
+(@carol, 'click',     '/reports',      '{"element":"schedule-email","frequency":"weekly"}',      DATE_SUB(NOW(), INTERVAL 4 DAY) + INTERVAL 2 HOUR),
+(@carol, 'page_view', '/billing',      '{"referrer":"/settings","browser":"Firefox"}',           DATE_SUB(NOW(), INTERVAL 6 DAY)),
+(@carol, 'page_view', '/team',         '{"referrer":"/dashboard","browser":"Chrome"}',           DATE_SUB(NOW(), INTERVAL 7 DAY)),
+(@carol, 'page_view', '/integrations', '{"referrer":"linkedin.com","browser":"Edge"}',           DATE_SUB(NOW(), INTERVAL 9 DAY)),
+(@carol, 'click',     '/integrations', '{"element":"connect-hubspot"}',                          DATE_SUB(NOW(), INTERVAL 9 DAY) + INTERVAL 1 HOUR),
+(@carol, 'page_view', '/profile',      '{"referrer":"/dashboard","browser":"Safari"}',           DATE_SUB(NOW(), INTERVAL 11 DAY)),
+(@carol, 'page_view', '/settings',     '{"referrer":"/profile","browser":"Chrome"}',             DATE_SUB(NOW(), INTERVAL 13 DAY)),
+(@carol, 'page_view', '/dashboard',    '{"referrer":"email","browser":"Safari"}',                DATE_SUB(NOW(), INTERVAL 15 DAY)),
+(@carol, 'click',     '/analytics',    '{"element":"compare-periods"}',                          DATE_SUB(NOW(), INTERVAL 16 DAY)),
+(@carol, 'page_view', '/analytics',    '{"referrer":"/dashboard","browser":"Chrome"}',           DATE_SUB(NOW(), INTERVAL 17 DAY)),
+(@carol, 'page_view', '/products',     '{"referrer":"google.com","browser":"Safari"}',           DATE_SUB(NOW(), INTERVAL 19 DAY)),
+(@carol, 'page_view', '/checkout',     '{"referrer":"/products","browser":"Chrome"}',            DATE_SUB(NOW(), INTERVAL 21 DAY)),
+(@carol, 'custom',    '/checkout',     '{"name":"purchase_complete","amount":499.00}',           DATE_SUB(NOW(), INTERVAL 21 DAY) + INTERVAL 2 HOUR),
+(@carol, 'page_view', '/reports',      '{"referrer":"direct","browser":"Safari"}',               DATE_SUB(NOW(), INTERVAL 23 DAY)),
+(@carol, 'page_view', '/billing',      '{"referrer":"/settings","browser":"Chrome"}',            DATE_SUB(NOW(), INTERVAL 25 DAY)),
+(@carol, 'page_view', '/dashboard',    '{"referrer":"twitter.com","browser":"Safari"}',          DATE_SUB(NOW(), INTERVAL 28 DAY)),
+(@carol, 'page_view', '/team',         '{"referrer":"/dashboard","browser":"Chrome"}',           DATE_SUB(NOW(), INTERVAL 30 DAY));
+
+SELECT
+  u.email,
+  COUNT(e.id) AS total_events,
+  SUM(CASE WHEN e.timestamp >= CURDATE() THEN 1 ELSE 0 END) AS events_today,
+  SUM(CASE WHEN e.timestamp >= DATE_SUB(CURDATE(), INTERVAL WEEKDAY(CURDATE()) DAY) THEN 1 ELSE 0 END) AS events_this_week
+FROM users u
+LEFT JOIN events e ON e.user_id = u.id
+WHERE u.email LIKE '%@demo.com'
+GROUP BY u.email
+ORDER BY u.email;
